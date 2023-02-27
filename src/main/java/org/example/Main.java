@@ -4,6 +4,7 @@ import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Main {
+
     public static void main(String[] args)
     {
         Scanner sc = new Scanner(System.in);
@@ -45,6 +46,17 @@ public class Main {
                     }
                 }
 
+            }
+            System.out.println("Recursive or Iterative ? R or I");
+            String input = sc.next();
+
+            if (input.equals("R"))
+            {
+            }
+            else if (input.equals("I"))
+            {
+            } else {
+                throw new IllegalArgumentException("Invalid input. Please enter 'R' or 'I'");
             }
         }
         catch (IllegalArgumentException e)
