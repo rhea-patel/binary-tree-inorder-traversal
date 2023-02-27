@@ -4,9 +4,9 @@ import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Main {
-
     public static void main(String[] args)
     {
+        TreeCLass.InorderTraversal tree = new TreeCLass.InorderTraversal();
         Scanner sc = new Scanner(System.in);
         try {
             int n = 0;
@@ -45,16 +45,18 @@ public class Main {
                         sc.next();
                     }
                 }
-
+                tree.addNode(node);
             }
             System.out.println("Recursive or Iterative ? R or I");
             String input = sc.next();
 
             if (input.equals("R"))
             {
+                tree.recursiveTraversal(tree.root);
             }
             else if (input.equals("I"))
             {
+                tree.iterativeTraversal(tree.root);
             } else {
                 throw new IllegalArgumentException("Invalid input. Please enter 'R' or 'I'");
             }

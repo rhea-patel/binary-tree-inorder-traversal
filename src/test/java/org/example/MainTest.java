@@ -43,6 +43,7 @@ public class MainTest {
         System.setOut(new PrintStream(outContent));
         Main.main(null);
         assertTrue(outContent.toString().contains("Invalid input. Please enter an integer value."));
+    }
         @Test
         public void addNode() {
             TreeCLass.InorderTraversal tree = new TreeCLass.InorderTraversal();
@@ -57,13 +58,14 @@ public class MainTest {
         }
 
         @Test
-        public void testEmptyTree() {
+        public void testEmptyTree()
+    {
             TreeCLass.InorderTraversal tree = new TreeCLass.InorderTraversal();
             assertNull(tree.root);
         }
 
-        @Test
-        public void testSingleNodeTree() {
+         @Test
+        public void testSingleNodeTree(){
             TreeCLass.InorderTraversal tree = new TreeCLass.InorderTraversal();
             tree.addNode(50);
 
@@ -73,4 +75,4 @@ public class MainTest {
             assertNull(tree.root.rNode);
         }
     }
-}
+
