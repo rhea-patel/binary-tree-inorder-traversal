@@ -29,8 +29,17 @@ public class MainTest {
         ByteArrayInputStream in = new ByteArrayInputStream("R".getBytes());
         System.setIn(in);
         Scanner sc = new Scanner(System.in);
-
         String input = sc.next();
         assertTrue(input.equals("R") || input.equals("I"));
     }
+    @Test
+    public void testInvalidInput() {
+
+        ByteArrayInputStream in = new ByteArrayInputStream("abc\n".getBytes());
+        System.setIn(in);
+        ByteArrayOutputStream outContent = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(outContent));
+        Main.main(null);
+        assertTrue(outContent.toString().contains("Invalid input. Please enter an integer value."));
     }
+}
